@@ -1,1 +1,12 @@
-<p>history-row works!</p>
+<li class="history-row" [class.history-row--secret]="secret()">
+  <div class="history-row__cells">
+    @for (char of move().guess; track $index) {
+      <span class="history-row__cell" [class.history-row__cell--secret]="secret()">{{ char }}</span>
+    }
+  </div>
+
+  <div class="history-row__result" [class.history-row__result--labels]="secret()">
+    <span class="history-row__bulls"> {{ secret() ? 'Bulls' : move().bulls }} </span>
+    <span class="history-row__cows"> {{ secret() ? 'Cows' : move().cows }} </span>
+  </div>
+</li>

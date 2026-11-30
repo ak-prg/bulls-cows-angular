@@ -3,9 +3,6 @@ import { Move, MoveResult } from '../models/game.model';
 
 // Pure functions
 
-// length: the number of digits in the secret
-// base: the numeral system as a number (2, 8, 10 or 16)
-
 export function validateRadixInput(input: number): boolean {
   return [2, 8, 10, 16].includes(input);
 }
@@ -65,19 +62,23 @@ export const getSecretMapFromCache = createCacheGetter();
 // base: the numeral system as a number (2, 8, 10 or 16)
 
 export function isValidGuess(guess: string, length: number, base: number): boolean {
-  if (guess.length !== length) return false;
-  if (!areDigitsUnique(guess)) return false;
+  return isGuessLengthOk(guess, length) && areDigitsUnique(guess) && areDigitsAllowed(guess, base);
+}
 
+export function isGuessLengthOk(guess: string, length: number): boolean {
+  return guess.length === length;
+}
+
+export function areDigitsUnique(guess: string): boolean {
+  const set = new Set(guess.toLowerCase());
+  return set.size === guess.length;
+}
+
+export function areDigitsAllowed(guess: string, base: number): boolean {
   const validator = createDigitValidator(base);
-
   return [...guess].every((char) => {
     return validator(char);
   });
-}
-
-function areDigitsUnique(guess: string): boolean {
-  const set = new Set(guess.toLowerCase());
-  return set.size === guess.length;
 }
 
 export function createDigitValidator(base: number) {

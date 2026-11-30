@@ -1,27 +1,28 @@
 import { inject, Service, signal } from '@angular/core';
-import { Round, RoundStat } from '../models/game.model';
+import { GameStatus, Round, RoundStat, StatsByCategory } from '../models/game.model';
 import { StorageService } from './storage-service';
-import { getTop10 } from '../utils/state-utils';
+import { getCategoryKey, getTop10 } from '../utils/state-utils';
+import { DEFAULT_BASE, DEFAULT_LENGTH, EMPTY_ROUND } from '../constants/constants';
 
 @Service()
 export class StateService {
   private storage = inject(StorageService);
 
-  private readonly roundData = signal<Readonly<Round>>(null);
+  private readonly roundData = signal<Readonly<Round>>(EMPTY_ROUND);
 
-  private readonly statisticsData = signal<readonly RoundStat[]>(this.storage.fetchData());
+  private readonly statisticsData = signal<StatsByCategory>(this.storage.fetchData());
 
-  private readonly isPlayingState = signal<boolean>(false);
+  private readonly gameStatusState = signal<GameStatus>('idle');
 
-  private readonly radixData = signal<number>(10);
+  private readonly radixData = signal<number>(DEFAULT_BASE);
 
-  private readonly secretLengthData = signal<number>(3);
+  private readonly secretLengthData = signal<number>(DEFAULT_LENGTH);
 
   readonly round = this.roundData.asReadonly();
 
   readonly statistics = this.statisticsData.asReadonly();
 
-  readonly isPlaying = this.isPlayingState.asReadonly();
+  readonly gameStatus = this.gameStatusState.asReadonly();
 
   readonly radix = this.radixData.asReadonly();
 
@@ -41,8 +42,8 @@ export class StateService {
     this.secretLengthData.set(choice);
   }
 
-  setPlaying(state: boolean): void {
-    this.isPlayingState.set(state);
+  setGameStatus(state: GameStatus): void {
+    this.gameStatusState.set(state);
   }
 
   finishRound(): void {
@@ -63,7 +64,9 @@ export class StateService {
 
   private updateStats(newStat: RoundStat): void {
     this.statisticsData.update((data) => {
-      return getTop10([...data, newStat]);
+      const currectCategoryKey = getCategoryKey(newStat.secretLength, newStat.radix);
+      const updatedList = getTop10([...(data[currectCategoryKey] ?? []), newStat]);
+      return { ...data, [currectCategoryKey]: updatedList };
     });
   }
 

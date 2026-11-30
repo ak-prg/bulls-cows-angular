@@ -14,19 +14,19 @@ export class GameService {
   private state = inject(StateService);
 
   setRadix(choice: number): void {
-    if (this.state.isPlaying()) return;
+    if (this.state.gameStatus() === 'playing') return;
     if (!validateRadixInput(choice)) return;
     this.state.updateRadix(choice);
   }
 
   setSecretLength(choice: number): void {
-    if (this.state.isPlaying()) return;
+    if (this.state.gameStatus() === 'playing') return;
     if (!validateLengthSecret(choice, this.state.radix())) return;
     this.state.updateSecretLength(choice);
   }
 
   processCurrentGuess(answer: string): void {
-    if (!this.state.isPlaying()) return;
+    if (this.state.gameStatus() !== 'playing') return;
 
     const guess = answer.trim();
 
@@ -38,14 +38,14 @@ export class GameService {
     this.state.updateRoundData({ moves: [...this.state.round().moves, move] });
     if (move.bulls === this.state.round().secretLength) {
       this.state.finishRound();
-      this.state.setPlaying(false);
+      this.state.setGameStatus('won');
     }
   }
 
   startRound(): void {
-    if (this.state.isPlaying()) return;
+    if (this.state.gameStatus() === 'playing') return;
     if (!validateLengthSecret(this.state.secretLength(), this.state.radix())) return;
-    this.state.setPlaying(true);
+    this.state.setGameStatus('playing');
     const newSecret = generateSecret(this.state.secretLength(), this.state.radix());
     this.state.updateRoundData({
       secret: newSecret,

@@ -1,1 +1,11 @@
-<p>header works!</p>
+<header class="header">
+  <nav class="header__nav">
+    <button class="button button--primary header__button" type="button" (click)="onStartNewGame()">
+      New Game
+    </button>
+    <button class="button header__button" type="button" (click)="openOptions.emit()">
+      Options
+    </button>
+    <button class="button header__button" type="button" (click)="openTop10.emit()">Top 10</button>
+  </nav>
+</header>

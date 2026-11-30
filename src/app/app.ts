@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Header } from './components/header/header';
+import { GameBoard } from './components/game-board/game-board';
+import { Footer } from './components/footer/footer';
+import { RecordsModal } from './components/records-modal/records-modal';
+import { SettingsModal } from './components/settings-modal/settings-modal';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Header, GameBoard, Footer, RecordsModal, SettingsModal],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('bulls-and-cows');
-}
+export class App {}

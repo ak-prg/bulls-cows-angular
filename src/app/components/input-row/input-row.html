@@ -1,1 +1,21 @@
-<p>input-row works!</p>
+<div class="input-row">
+  <div class="input-row__cells" (input)="saveInput()">
+    @for (cell of cells(); track cell) {
+      <input
+        #input
+        class="input-row__input"
+        type="text"
+        maxlength="1"
+        autocomplete="off"
+        [attr.aria-label]="'Digit ' + (cell + 1)"
+        (beforeinput)="onBeforeInput($event)"
+      />
+    }
+  </div>
+  <div class="input-row__action">
+    <button class="button button--primary input-row__go" type="button" (click)="onUserGuess()">
+      Try
+    </button>
+  </div>
+  <span class="input-row__message" aria-live="polite">{{ userErrorMessage }}</span>
+</div>

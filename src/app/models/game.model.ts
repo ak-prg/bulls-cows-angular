@@ -22,3 +22,9 @@ export interface RoundStat {
   moves: number;
   timeMs: number;
 }
+
+export type CategoryKey = `${number}:${number}`;
+
+export type StatsByCategory = Record<CategoryKey, RoundStat[]>;
+
+export type GameStatus = 'idle' | 'playing' | 'won';

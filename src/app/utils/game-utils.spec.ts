@@ -6,6 +6,9 @@ import {
   evaluateGuess,
   getSecretMapFromCache,
   isValidGuess,
+  isGuessLengthOk,
+  areDigitsUnique,
+  areDigitsAllowed,
   createDigitValidator,
   isGuessRepeated,
   countPossibleSecrets,
@@ -198,6 +201,68 @@ describe('isValidGuess', () => {
   });
 });
 
+describe('isGuessLengthOk', () => {
+  it.each([
+    ['12', 2],
+    ['1234', 4],
+    ['f0e1d2', 6],
+  ])('accepts %s for length %i', (guess, length) => {
+    expect(isGuessLengthOk(guess, length)).toBe(true);
+  });
+
+  it.each([
+    ['123', 4],
+    ['12345', 4],
+    ['', 2],
+  ])('rejects %s for length %i', (guess, length) => {
+    expect(isGuessLengthOk(guess, length)).toBe(false);
+  });
+});
+
+describe('areDigitsUnique', () => {
+  it.each(['0123', 'abcd', 'f0e1d2', '01'])('accepts %s', (guess) => {
+    expect(areDigitsUnique(guess)).toBe(true);
+  });
+
+  it.each(['1123', '00', 'abca'])('rejects %s', (guess) => {
+    expect(areDigitsUnique(guess)).toBe(false);
+  });
+
+  it('treats upper and lower case as the same digit', () => {
+    expect(areDigitsUnique('aA12')).toBe(false);
+    expect(areDigitsUnique('Ab12')).toBe(true);
+  });
+
+  it('accepts an empty string', () => {
+    expect(areDigitsUnique('')).toBe(true);
+  });
+});
+
+describe('areDigitsAllowed', () => {
+  it.each([
+    [2, '01'],
+    [8, '1237'],
+    [10, '9876'],
+    [16, 'aBcD'],
+  ])('base %i accepts %s', (base, guess) => {
+    expect(areDigitsAllowed(guess, base)).toBe(true);
+  });
+
+  it.each([
+    [2, '02'],
+    [8, '1238'],
+    [10, '12a3'],
+    [16, 'ag'],
+    [10, '1 23'],
+  ])('base %i rejects %s', (base, guess) => {
+    expect(areDigitsAllowed(guess, base)).toBe(false);
+  });
+
+  it('accepts an empty string (length is checked separately)', () => {
+    expect(areDigitsAllowed('', 10)).toBe(true);
+  });
+});
+
 describe('createDigitValidator', () => {
   it('returns a predicate function', () => {
     expect(typeof createDigitValidator(10)).toBe('function');
@@ -281,7 +346,7 @@ describe('countPossibleSecrets', () => {
     expect(countPossibleSecrets(length, base)).toBe(factorial(base) / factorial(base - length));
   });
 
-  it('returns the same value on repeated calls (memoized)', () => {
+  it('returns the same value on repeated calls', () => {
     const first = countPossibleSecrets(5, 16);
     const second = countPossibleSecrets(5, 16);
     expect(second).toBe(first);

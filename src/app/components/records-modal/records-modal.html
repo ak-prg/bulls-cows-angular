@@ -1,1 +1,36 @@
-<p>records-modal works!</p>
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog #dialogRecords class="records-modal" (click)="onBackdropClick($event)">
+  <div class="records-modal__content">
+    <h2 class="records-modal__title">Top {{ topLength }}</h2>
+    <p class="records-modal__settings">{{ option() }}</p>
+
+    @if (records().length) {
+      <table class="records-modal__table">
+        <thead>
+          <tr>
+            <th class="records-modal__cell records-modal__cell--header">#</th>
+            <th class="records-modal__cell records-modal__cell--header">Date</th>
+            <th class="records-modal__cell records-modal__cell--header">Attempts</th>
+            <th class="records-modal__cell records-modal__cell--header">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of records(); track $index) {
+            <tr>
+              <td class="records-modal__cell">{{ $index + 1 }}</td>
+              <td class="records-modal__cell">{{ record.date | date: 'dd/MM/yyyy' }}</td>
+              <td class="records-modal__cell">{{ record.moves }}</td>
+              <td class="records-modal__cell">{{ record.timeMs | date: 'mm:ss' : 'UTC' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="records-modal__empty">No results yet</p>
+    }
+
+    <button class="button button--primary records-modal__close" type="button" (click)="hide()">
+      Close
+    </button>
+  </div>
+</dialog>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Move } from '../../models/game.model';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './history-row.scss',
   templateUrl: './history-row.html',
 })
-export class HistoryRow {}
+export class HistoryRow {
+  readonly move = input.required<Move>();
+
+  readonly secret = input(false);
+}
