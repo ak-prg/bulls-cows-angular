@@ -1,7 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
 import { GameStatus, Round, RoundStat, StatsByCategory } from '../models/game.model';
 import { StorageService } from './storage-service';
-import { getCategoryKey, getTop10 } from '../utils/state-utils';
+import { addStat } from '../utils/state-utils';
 import { DEFAULT_BASE, DEFAULT_LENGTH, EMPTY_ROUND } from '../constants/constants';
 
 @Service()
@@ -51,6 +51,14 @@ export class StateService {
     this.persistStats();
   }
 
+  private updateStats(newStat: RoundStat): void {
+    this.statisticsData.update((data) => addStat(data, newStat));
+  }
+
+  private persistStats(): void {
+    this.storage.persistData(this.statisticsData());
+  }
+
   private createStatistics(): RoundStat {
     const dateNow = Date.now();
     return {
@@ -60,17 +68,5 @@ export class StateService {
       moves: this.roundData().moves.length,
       timeMs: dateNow - this.roundData().startTime,
     };
-  }
-
-  private updateStats(newStat: RoundStat): void {
-    this.statisticsData.update((data) => {
-      const currectCategoryKey = getCategoryKey(newStat.secretLength, newStat.radix);
-      const updatedList = getTop10([...(data[currectCategoryKey] ?? []), newStat]);
-      return { ...data, [currectCategoryKey]: updatedList };
-    });
-  }
-
-  private persistStats(): void {
-    this.storage.persistData(this.statisticsData());
   }
 }
