@@ -63,8 +63,8 @@ export class StateService {
     const dateNow = Date.now();
     return {
       date: dateNow,
-      radix: this.roundData().radix,
-      secretLength: this.roundData().secretLength,
+      radix: this.radix(),
+      secretLength: this.secretLength(),
       moves: this.roundData().moves.length,
       timeMs: dateNow - this.roundData().startTime,
     };

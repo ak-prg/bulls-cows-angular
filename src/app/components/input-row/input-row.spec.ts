@@ -13,8 +13,7 @@ describe('InputRow', () => {
   const radix = signal(10);
   const secretLength = signal(4);
   const round = signal<Round>({
-    radix: 10,
-    secretLength: 4,
+    // change: removed radix and secretLength
     secret: '9876',
     moves: [{ guess: '0123', bulls: 0, cows: 0 }],
     startTime: 0,

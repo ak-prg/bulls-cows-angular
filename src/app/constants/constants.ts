@@ -1,12 +1,12 @@
+import { Round } from '../models/game.model';
+
 export const DIGITS = '0123456789abcdef';
 export const LOC_STOR_KEY = 'bulls-and-cows';
 
 export const DEFAULT_BASE = 10;
 export const DEFAULT_LENGTH = 4;
 
-export const EMPTY_ROUND = {
-  radix: DEFAULT_BASE,
-  secretLength: DEFAULT_LENGTH,
+export const EMPTY_ROUND: Round = {
   secret: '0123',
   moves: [],
   startTime: 0,

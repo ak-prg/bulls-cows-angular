@@ -35,9 +35,10 @@ describe('StateService', () => {
   };
 
   const playRound = (moveCount: number, durationMs: number, secretLength = 4, radix = 10) => {
+    service.updateRadix(radix); // change
+    service.updateSecretLength(secretLength); // change
     service.updateRoundData({
-      radix,
-      secretLength,
+      // change: removed radix and secretLength
       secret: '0123',
       moves: moves(moveCount),
       startTime: NOW - durationMs,
@@ -88,7 +89,7 @@ describe('StateService', () => {
 
       expect(after).not.toBe(before);
       expect(after.secret).toBe('abcd');
-      expect(after.radix).toBe(before.radix);
+      expect(after.startTime).toBe(before.startTime); // change
       expect(before.secret).toBe(EMPTY_ROUND.secret);
     });
   });

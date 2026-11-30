@@ -18,7 +18,7 @@ describe('GameBoard', () => {
   const gameStatus = signal<'idle' | 'playing' | 'won'>('playing');
   const radix = signal(10);
   const secretLength = signal(4);
-  const round = signal<Round>({ radix: 10, secretLength: 4, secret: '0918', moves, startTime: 0 });
+  const round = signal<Round>({ secret: '0918', moves, startTime: 0 }); // change
 
   const stateMock = { gameStatus, radix, secretLength, round };
   const gameMock = { processCurrentGuess: vi.fn() };

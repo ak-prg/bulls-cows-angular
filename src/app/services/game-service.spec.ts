@@ -90,10 +90,10 @@ describe('GameService', () => {
       expect(state.gameStatus()).toBe('playing');
     });
 
-    it('creates a round with the current settings and a valid secret', () => {
+    it('creates a round with a valid secret for the current settings', () => {
+      // change
       const round = state.round();
-      expect(round.radix).toBe(16);
-      expect(round.secretLength).toBe(5);
+      // change: removed round.radix and round.secretLength checks
       expect(round.moves).toEqual([]);
       expect(round.startTime).toBe(NOW);
       expect(isValidGuess(round.secret, 5, 16)).toBe(true);

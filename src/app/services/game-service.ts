@@ -30,13 +30,13 @@ export class GameService {
 
     const guess = answer.trim();
 
-    if (!isValidGuess(guess, this.state.round().secretLength, this.state.round().radix)) return;
+    if (!isValidGuess(guess, this.state.secretLength(), this.state.radix())) return;
     if (isGuessRepeated(guess, this.state.round().moves)) return;
 
     const result = evaluateGuess(this.state.round().secret, guess);
     const move = { ...result, guess };
     this.state.updateRoundData({ moves: [...this.state.round().moves, move] });
-    if (move.bulls === this.state.round().secretLength) {
+    if (move.bulls === this.state.secretLength()) {
       this.state.finishRound();
       this.state.setGameStatus('won');
     }
@@ -51,8 +51,6 @@ export class GameService {
       secret: newSecret,
       startTime: Date.now(),
       moves: [],
-      radix: this.state.radix(),
-      secretLength: this.state.secretLength(),
     });
   }
 }

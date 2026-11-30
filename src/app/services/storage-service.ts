@@ -6,7 +6,7 @@ import { LOC_STOR_KEY } from '../constants/constants';
 export class StorageService {
   fetchData(): StatsByCategory {
     try {
-      return JSON.parse(localStorage.getItem(LOC_STOR_KEY) ?? '{}');
+      return JSON.parse(localStorage.getItem(LOC_STOR_KEY) ?? '{}') ?? {};
     } catch {
       return {};
     }
