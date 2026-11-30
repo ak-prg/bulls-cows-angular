@@ -77,8 +77,8 @@ describe('RecordsModal', () => {
 
   it('lists the records of the current settings with rank, date, attempts and time', () => {
     expect(rows()).toEqual([
-      ['1', '05/11/2026', '3', '01:05'],
-      ['2', '05/11/2026', '5', '00:30'],
+      ['1', '05.11.2026', '3', '01:05'],
+      ['2', '05.11.2026', '5', '00:30'],
     ]);
   });
 
@@ -87,7 +87,7 @@ describe('RecordsModal', () => {
     secretLength.set(2);
     await render();
     expect(text('.records-modal__settings')).toBe('Length: 2 Base: 2');
-    expect(rows()).toEqual([['1', '05/11/2026', '1', '00:04']]);
+    expect(rows()).toEqual([['1', '05.11.2026', '1', '00:04']]);
   });
 
   it('shows an empty message when the settings have no records', async () => {
@@ -100,7 +100,7 @@ describe('RecordsModal', () => {
   it('updates when a new record is saved', async () => {
     statistics.set({ ...stats, '4:10': [record(2, 10_000), ...stats['4:10']] });
     await render();
-    expect(rows()[0]).toEqual(['1', '05/11/2026', '2', '00:10']);
+    expect(rows()[0]).toEqual(['1', '05.11.2026', '2', '00:10']);
     expect(rows().length).toBe(3);
   });
 

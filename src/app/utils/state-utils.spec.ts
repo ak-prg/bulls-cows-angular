@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getTop10 } from './state-utils';
-import { RoundStat } from '../models/game.model';
+import { addStat, getTop10 } from './state-utils';
+import { RoundStat, StatsByCategory } from '../models/game.model';
 
 const stat = (moves: number, timeMs: number): RoundStat => ({
   date: 0,
@@ -62,5 +62,52 @@ describe('getTop10', () => {
     const result = getTop10(input);
     expect(input.map((s) => s.moves)).toEqual([9, 1]);
     expect(result).not.toBe(input);
+  });
+});
+
+describe('addStat', () => {
+  const statFor = (moves: number, secretLength: number, radix: number): RoundStat => ({
+    date: 0,
+    radix,
+    secretLength,
+    moves,
+    timeMs: 1000,
+  });
+
+  it('creates the category when it does not exist yet', () => {
+    const result = addStat({}, statFor(3, 4, 10));
+    expect(result['4:10']).toEqual([statFor(3, 4, 10)]);
+  });
+
+  it('adds to an existing category in sorted order', () => {
+    const stats: StatsByCategory = { '4:10': [statFor(2, 4, 10), statFor(5, 4, 10)] };
+    const result = addStat(stats, statFor(3, 4, 10));
+    expect(result['4:10']?.map((s) => s.moves)).toEqual([2, 3, 5]);
+  });
+
+  it('keeps only the best 10 in the category', () => {
+    const stats: StatsByCategory = {
+      '4:10': Array.from({ length: 10 }, (_, i) => statFor(i + 1, 4, 10)),
+    };
+    const result = addStat(stats, statFor(11, 4, 10));
+    expect(result['4:10']).toHaveLength(10);
+    expect(result['4:10']?.map((s) => s.moves)).not.toContain(11);
+  });
+
+  it('leaves other categories unchanged', () => {
+    const other = [statFor(1, 2, 2)];
+    const result = addStat({ '2:2': other }, statFor(3, 4, 10));
+    expect(result['2:2']).toBe(other);
+  });
+
+  it('does not mutate the input', () => {
+    const list = [statFor(5, 4, 10)];
+    const stats: StatsByCategory = { '4:10': list };
+    Object.freeze(list);
+    Object.freeze(stats);
+
+    const result = addStat(stats, statFor(3, 4, 10));
+    expect(stats['4:10']).toHaveLength(1);
+    expect(result).not.toBe(stats);
   });
 });

@@ -2,7 +2,6 @@ import { Component, computed, ElementRef, inject, viewChild } from '@angular/cor
 import { StateService } from '../../services/state-service';
 import { DatePipe } from '@angular/common';
 import { TOP_LENGTH } from '../../constants/constants';
-import { RoundStat } from '../../models/game.model';
 import { getCategoryKey } from '../../utils/state-utils';
 
 @Component({
@@ -18,14 +17,8 @@ export class RecordsModal {
 
   protected readonly records = computed(() => {
     return (
-      this.state.statistics()[getCategoryKey(this.state.secretLength(), this.state.radix())] ??
-      []
-        .filter(
-          (el: RoundStat) =>
-            el.radix === this.state.radix() && el.secretLength === this.state.secretLength(),
-        )
-        .slice(0, TOP_LENGTH)
-    );
+      this.state.statistics()[getCategoryKey(this.state.secretLength(), this.state.radix())] ?? []
+    ).slice(0, TOP_LENGTH);
   });
 
   protected readonly option = computed(
