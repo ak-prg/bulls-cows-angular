@@ -1,0 +1,55 @@
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog #dialogSettings class="settings-modal" (click)="onBackdropClick($event)">
+  <div class="settings-modal__content">
+    <h2 class="settings-modal__title">Options</h2>
+
+    <fieldset class="settings-modal__section">
+      <legend class="settings-modal__section-title">Secret number length</legend>
+
+      <div class="settings-modal__radios" (change)="onLengthChoiceClick($event)">
+        @for (length of lengthOptions; track length) {
+          <label
+            class="settings-modal__radio"
+            [class.settings-modal__radio--disabled]="radix === 2 && length !== secretLength"
+          >
+            <input
+              class="settings-modal__radio-input"
+              type="radio"
+              name="length"
+              [value]="length"
+              [checked]="secretLength === length"
+              [disabled]="radix === 2"
+            />
+            {{ length }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="settings-modal__section">
+      <legend class="settings-modal__section-title">Number base</legend>
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+      <div class="settings-modal__choices" (click)="onBaseChoiceClick($event)">
+        @for (option of radixOptions; track option.radix) {
+          <button
+            class="settings-modal__choice"
+            type="button"
+            [value]="option.radix"
+            [class.settings-modal__choice--selected]="radix === option.radix"
+          >
+            {{ option.name }} ({{ option.radix }})
+          </button>
+        }
+      </div>
+    </fieldset>
+
+    <p class="settings-modal__count">Possible secrets: {{ combinations }}</p>
+
+    <div class="settings-modal__actions">
+      <button class="button settings-modal__start" type="button" (click)="onStartNewGame()">
+        New Game
+      </button>
+      <button class="button" type="button" (click)="hide()">Cancel</button>
+    </div>
+  </div>
+</dialog>

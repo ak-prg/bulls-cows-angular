@@ -1,0 +1,21 @@
+<main class="game-board">
+  <ul class="game-board__history">
+    <app-history-row [move]="firstRow()" [secret]="true" />
+
+    @for (move of state.round().moves; track $index) {
+      <app-history-row [move]="move" [secret]="false" />
+    }
+  </ul>
+
+  @if (state.gameStatus() === 'playing') {
+    <app-input-row />
+
+    <p class="game-board__symbols">
+      Allowed symbols:
+      <span class="game-board__symbols-list">{{ charset() }}</span>
+    </p>
+  }
+  @if (state.gameStatus() === 'won') {
+    <span class="game-board__win-message text-success">Well done!</span>
+  }
+</main>
